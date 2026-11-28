@@ -87,9 +87,7 @@ a:hover {
 }
 
 .giris-yazi {
-  align-self: flex-end;
   width: 52%;
-  padding: 112px 0 70px;
 }
 
 .marka {
@@ -693,10 +691,6 @@ a:hover {
 
 /* küçük telefon */
 @media (max-width: 420px) {
-  .giris-yazi {
-    padding-top: 124px;
-  }
-
   .sayfa {
     padding-top: 236px;
   }
