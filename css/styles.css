@@ -103,7 +103,8 @@ a:hover {
 }
 
 /* Fotoğraf ekrandan biraz büyük.
-   Bulanıklaşınca kenarda boş şerit çıkmasın diye. */
+   Bulanık kopya kenarda boş şerit bırakmasın diye.
+   Alttaki kopyada filtre yok; o yüzden ilk ekranda net kalır. */
 .fon {
   top: -30px;
   left: -30px;
@@ -111,6 +112,13 @@ a:hover {
   height: calc(100% + 60px);
   max-width: none;
   object-fit: cover;
+}
+
+/* Aynı fotoğrafın bulanık kopyası, net olanın üstünde.
+   Başta görünmez. Kaydırınca yavaşça belirir. */
+.fon-bulanik {
+  filter: blur(16px);
+  opacity: 0;
   animation: bulan linear both;
   animation-timeline: scroll(root);
   animation-range: 0% 40%;
@@ -131,17 +139,17 @@ main {
   z-index: 1;
 }
 
-/* Kaydırma ilerledikçe bulanıklık 16px'e çıkar.
-   Sayfanın ilk %40'ında biter, sonra öyle kalır. */
+/* Sayfanın ilk %40'ında bulanık katman tam görünür olur,
+   sonra öyle kalır. */
 @keyframes bulan {
   to {
-    filter: blur(16px);
+    opacity: 1;
   }
 }
 
-/* Hareketi azaltan kullanıcıda bulanıklık kapalı kalır. */
+/* Hareketi azaltan kullanıcıda bulanık katman kapalı kalır. */
 @media (prefers-reduced-motion: reduce) {
-  .fon {
+  .fon-bulanik {
     animation: none;
   }
 }
