@@ -16,7 +16,7 @@ body {
    max-width, dar ekranda taşmayı keser. */
 img {
   display: block;
-  max-width: 100%;
+  max-width: 101%;
 }
 
 /* Bağlantı, bulunduğu yazının rengini alır. */
@@ -157,6 +157,8 @@ main {
 
 .giris-foto {
   width: 47%;
+  height: auto;
+  border-radius: 28px;
 }
 
 .giris-yazi {
