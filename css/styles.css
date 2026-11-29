@@ -1,9 +1,21 @@
+/* Yazıtipleri Google'dan gelir.
+   Syne: menü, logo, başlık, düğme, tarih.
+   Fraunces: gövde cümleleri. */
+
 @import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Syne:wght@500;700;800&display=swap");
 
+/* Renkler dosyada şöyle tekrar eder:
+   zemin #2e3231, yazı #e8ebe9, soluk yazı #b9c0bc,
+   menü #a9b0ad, çizgi #4e5452,
+   vurgu #63c5b1, üzerine gelince #e8935f. */
+
+/* Kenar boşluğu kutunun içine dahil olsun.
+   Böylece padding genişliği şişirmez. */
 * {
   box-sizing: border-box;
 }
 
+/* Tüm sayfanın zemini ve gövde yazısı. */
 body {
   margin: 0;
   font-family: "Fraunces", "Palatino Linotype", serif;
@@ -13,22 +25,28 @@ body {
   background: #2e3231;
 }
 
+/* Resmin altındaki boş satırı kapatır.
+   max-width, dar ekranda taşmayı keser. */
 img {
   display: block;
   max-width: 100%;
 }
 
+/* Bağlantı, bulunduğu yazının rengini alır. */
 a {
   color: inherit;
 }
 
+/* Üzerine gelince teal. Düğme bunu kendi kuralıyla ezer. */
 a:hover {
   color: #63c5b1;
 }
 
-/* üst menü */
+/* Üst menü sayfanın üstüne biner, kaymaz.
+   z-index 2: arka planın ve yazının üstünde kalsın. */
 .ust {
   position: absolute;
+  z-index: 2;
   top: 0;
   left: 0;
   right: 0;
@@ -40,6 +58,7 @@ a:hover {
   padding: 20px 40px;
 }
 
+/* Soldaki EYM studio. */
 .logo {
   font-family: "Syne", "Trebuchet MS", sans-serif;
   font-size: 15px;
@@ -49,6 +68,7 @@ a:hover {
   text-decoration: none;
 }
 
+/* Sağdaki sayfa adları. Sığmazsa alt satıra iner. */
 .menu {
   display: flex;
   flex-wrap: wrap;
@@ -65,12 +85,70 @@ a:hover {
   text-decoration: none;
 }
 
+/* Açık sayfa ve üzerine gelinen madde teal olur. */
 .menu a:hover,
 .menu .aktif {
   color: #63c5b1;
 }
 
-/* ana sayfa */
+/* Ana sayfa arka planı: gün batımı fotoğrafı.
+   fixed olduğu için kaydırınca yerinde kalır.
+   pointer-events yok: tıklama alttaki bağlantıya gider.
+   z-index 0: menü ve yazının altında durur. */
+.fon,
+.fon-karart {
+  position: fixed;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Fotoğraf ekrandan biraz büyük.
+   Bulanıklaşınca kenarda boş şerit çıkmasın diye. */
+.fon {
+  top: -30px;
+  left: -30px;
+  width: calc(100% + 60px);
+  height: calc(100% + 60px);
+  max-width: none;
+  object-fit: cover;
+  animation: bulan linear both;
+  animation-timeline: scroll(root);
+  animation-range: 0% 40%;
+}
+
+/* Yazı okunsun diye fotoğrafın üstüne ince karartma. */
+.fon-karart {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: rgba(20, 24, 23, 0.45);
+}
+
+/* Yazı, arka planın üstünde kalsın. */
+main {
+  position: relative;
+  z-index: 1;
+}
+
+/* Kaydırma ilerledikçe bulanıklık 16px'e çıkar.
+   Sayfanın ilk %40'ında biter, sonra öyle kalır. */
+@keyframes bulan {
+  to {
+    filter: blur(16px);
+  }
+}
+
+/* Hareketi azaltan kullanıcıda bulanıklık kapalı kalır. */
+@media (prefers-reduced-motion: reduce) {
+  .fon {
+    animation: none;
+  }
+}
+
+/* Ana sayfa girişi: solda yazı, sağda fotoğraf.
+   row-reverse, HTML'de önce gelen fotoğrafı sağa alır.
+   Yükseklik en az bir ekran. */
 .giris {
   display: flex;
   flex-direction: row-reverse;
@@ -90,6 +168,7 @@ a:hover {
   width: 52%;
 }
 
+/* Büyük EYM studio yazısı. */
 .marka {
   margin: 0 0 15px;
   font-family: "Syne", "Trebuchet MS", sans-serif;
@@ -114,6 +193,7 @@ a:hover {
   color: #b9c0bc;
 }
 
+/* Açık zeminli düğme. Yazı koyu, zemin açık. */
 .buton {
   display: inline-block;
   padding: 15px 22px;
@@ -127,11 +207,14 @@ a:hover {
   background: #e8ebe9;
 }
 
+/* Genel bağlantı hover'ı yazıyı teal yapardı.
+   Burada yazı koyu kalır, zemin teal olur. */
 .buton:hover {
   color: #2e3231;
   background: #63c5b1;
 }
 
+/* Biz kimiz. Üst çizgi bir önceki bölümden ayırır. */
 .hakkinda {
   border-top: 1px solid #4e5452;
 }
@@ -142,6 +225,7 @@ a:hover {
   padding: 84px 40px 69px;
 }
 
+/* Küçük teal etiket: BİZ KİMİZ, BLOG, KATILIM. */
 .kucuk-baslik {
   margin: 0 0 7px;
   font-family: "Syne", "Trebuchet MS", sans-serif;
@@ -160,6 +244,7 @@ a:hover {
   letter-spacing: -1px;
 }
 
+/* Bu sınıf ana sayfadaki katılım cümlesinde de kullanılır. */
 .hakkinda-yazi p {
   max-width: 680px;
   margin: 0 0 15px;
@@ -167,6 +252,7 @@ a:hover {
   color: #b9c0bc;
 }
 
+/* Blog tanıtımı. Yazı solda, bağlantı sağ altta. */
 .tanitim {
   border-top: 1px solid #4e5452;
 }
@@ -206,11 +292,7 @@ a:hover {
   color: #63c5b1;
 }
 
-.tanitim a:hover {
-  color: #e8935f;
-}
-
-/* hafta sonu sorusu */
+/* Katılım ve hafta sonu sorusu aynı kalıbı kullanır. */
 .soru {
   border-top: 1px solid #4e5452;
 }
@@ -228,6 +310,7 @@ a:hover {
   line-height: 1.2;
 }
 
+/* Telefon, e-posta, Galeri, İletişim yan yana durur. */
 .secenek {
   display: flex;
   flex-wrap: wrap;
@@ -245,11 +328,8 @@ a:hover {
   color: #63c5b1;
 }
 
-.secenek a:hover {
-  color: #e8935f;
-}
-
-/* diğer sayfalar */
+/* Galeri, etkinlik, blog, iletişim ve yazı sayfalarının gövdesi.
+   Üstteki 192px, absolute menünün altında başlasın diye. */
 .sayfa {
   max-width: 1152px;
   margin: 0 auto;
@@ -274,12 +354,14 @@ a:hover {
   color: #b9c0bc;
 }
 
+/* Etkinlik sayfasındaki "katılım ücretsiz" notu. */
 .bilgi {
   margin: 0 0 32px;
   color: #b9c0bc;
 }
 
-/* galeri */
+/* Galeri mozaiği. Satırlar arasında 20px.
+   Büyük %57,5 ve küçük %40,5 yan yana sığar, arada boşluk kalır. */
 .galeri {
   display: flex;
   flex-wrap: wrap;
@@ -287,6 +369,8 @@ a:hover {
   row-gap: 20px;
 }
 
+/* Kutu boş. Yüksekliği alttaki padding-bottom verir.
+   Resim kutunun içine absolute ile yayılır, cover ile kırpılır. */
 .foto {
   position: relative;
   margin: 0;
@@ -315,6 +399,8 @@ a:hover {
   width: 100%;
 }
 
+/* 1-2: kanal ve ağaçlar. 3: ay kapısı, tam genişlik.
+   4-5: kıyı ve pavyon. 6-9: saray, kar, gece, heykel. */
 .galeri .foto:nth-child(1),
 .galeri .foto:nth-child(2) {
   padding-bottom: 39%;
@@ -336,12 +422,13 @@ a:hover {
   padding-bottom: 69%;
 }
 
-/* etkinlikler ve blog */
+/* Etkinlik listesi ve blog listesi aynı çizgiyi kullanır. */
 .etkinlikler,
 .yazilar {
   border-top: 1px solid #4e5452;
 }
 
+/* Tarih solda, başlık sağda. */
 .etkinlik,
 .yazi {
   display: flex;
@@ -394,7 +481,7 @@ a:hover {
   color: #b9c0bc;
 }
 
-/* etkinlik tablosu */
+/* Tarih, etkinlik, yer, saat. Sütun genişlikleri sabit. */
 .tablo {
   width: 100%;
   margin: 0 0 56px;
@@ -412,6 +499,7 @@ a:hover {
   overflow-wrap: break-word;
 }
 
+/* İlk sütun tarih, son sütun saat. */
 .tablo th:nth-child(1),
 .tablo td:nth-child(1) {
   width: 18%;
@@ -440,7 +528,7 @@ a:hover {
   color: #63c5b1;
 }
 
-/* yazı sayfası */
+/* Yazı sayfasının başlığı iki satıra sığsın diye satır aralığı. */
 .yazi-baslik h1 {
   line-height: 1.15;
 }
@@ -452,6 +540,7 @@ a:hover {
   color: #b9c0bc;
 }
 
+/* "Devamını oku" ve "Bloga dön". */
 .baglanti {
   font-family: "Syne", "Trebuchet MS", sans-serif;
   font-size: 13px;
@@ -462,17 +551,21 @@ a:hover {
   color: #63c5b1;
 }
 
+/* Blog, seçenek ve yazı sonundaki bağlantı aynı turuncuya döner. */
+.tanitim a:hover,
+.secenek a:hover,
 .baglanti:hover {
   color: #e8935f;
 }
 
-/* iletişim */
+/* address etiketi normalde italiktir. Burada düz yazı. */
 .iletisim {
   max-width: 736px;
   border-top: 1px solid #4e5452;
   font-style: normal;
 }
 
+/* Etiket solda, bilgi sağda. */
 .iletisim-satir {
   display: flex;
   padding: 22px 0;
@@ -494,6 +587,8 @@ a:hover {
   text-transform: uppercase;
 }
 
+/* Sayfa altı: marka solda, bir bağlantı sağda.
+   Ana sayfada bu blok yok. */
 .alt {
   display: flex;
   justify-content: space-between;
@@ -508,7 +603,7 @@ a:hover {
   color: #b9c0bc;
 }
 
-/* tablet için */
+/* Tablet: menü ve marka biraz küçülür. */
 @media (max-width: 1050px) {
   .menu {
     gap: 9px 16px;
@@ -520,7 +615,8 @@ a:hover {
   }
 }
 
-/* telefon için */
+/* Telefon: menü alta iner, fotoğraf üste çıkar,
+   galeri kareleri alt alta dizilir. */
 @media (max-width: 760px) {
   .ust {
     flex-direction: column;
@@ -533,6 +629,7 @@ a:hover {
     gap: 9px 12px;
   }
 
+  /* Üstteki 136px, iki satır olan menünün altında başlasın diye. */
   .giris {
     display: block;
     padding: 136px 16px 0;
@@ -610,6 +707,7 @@ a:hover {
     width: 100%;
   }
 
+  /* Telefonda kareler tam genişlik. 5. kare (pavyon) daha yatay. */
   .galeri .foto:nth-child(1),
   .galeri .foto:nth-child(2),
   .galeri .foto:nth-child(3),
@@ -625,6 +723,7 @@ a:hover {
     padding-bottom: 120%;
   }
 
+  /* Tarih ve etiket, başlığın üstüne çıkar. */
   .etkinlik,
   .yazi,
   .iletisim-satir {
@@ -689,7 +788,8 @@ a:hover {
   }
 }
 
-/* küçük telefon */
+/* Çok dar ekranda menü daha çok yer kaplar.
+   İç sayfa başlığı onun altında kalsın diye üst boşluk artar. */
 @media (max-width: 420px) {
   .sayfa {
     padding-top: 236px;
